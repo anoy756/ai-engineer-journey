@@ -1,0 +1,1 @@
+print("Day 1: AI Engineering Journey")
