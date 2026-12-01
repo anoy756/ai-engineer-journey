@@ -1,7 +1,4 @@
-# Pressure = ( pa , kpa , bar , psi , atm )
-# Flow Rate = ( l/s , m3/s , l/min , gpm)
-# Energy  = (  j , kj , cal , kcal , kwh , btu)
-
+import sys
 f_to_pa = {
             "pa"  : 1,
             "kpa" : 1000,
@@ -32,6 +29,9 @@ def main():
     print("Flow Rate = ( l/s , m3/s , l/min , gpm)")
     print("Energy  = (  j , kj , cal , kcal , kwh , btu)")
     print("Temperature = ( c , f , k )")
+    
+    if "--list" in sys.argv:
+        return
     
     while True:
         raw = input("Enter value (or 'quit'):").strip().lower()

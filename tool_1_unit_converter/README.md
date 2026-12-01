@@ -11,6 +11,7 @@ A Python command-line tool that converts units across Pressure, Flow Rate, Energ
 ## How to Run
 ```bash
 python converter.py
+python converter.py --list
 ```
 
 ## Example Usage
