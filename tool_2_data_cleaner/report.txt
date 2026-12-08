@@ -1,0 +1,8 @@
+The number of Total Rows :17
+The number of Blank Rows :2
+The number of Duplicate Rows :2
+The number of Invalid Price :2
+The number of Valid Rows :11
+Item 105: Price -15.0 is out of range
+Item 109: Price 99999.99 is out of range
+Item 112: Price 0.0 is out of range
