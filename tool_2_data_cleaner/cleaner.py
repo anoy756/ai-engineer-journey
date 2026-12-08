@@ -1,4 +1,5 @@
 import csv
+import sys
 
 products = []
 blank_rows = 0
@@ -10,53 +11,56 @@ SAFE_RANGES = {
     "Price_USD": (1.0, 1000.0),
 }
 flagged_rows = []
-        
+filename = sys.argv[1] if len(sys.argv) > 1 else "sample_messy.csv"      
+try:
+    with open(filename) as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            total_rows += 1
+            is_blank = True                            # for removing blank rows line 10-18
+            for value in row.values():
+                if value and value.strip() != "":
+                    is_blank = False
+                    break
+            
+            if is_blank:
+                blank_rows += 1
+                continue
+            
+            row["Product_Name"] = " ".join(row["Product_Name"].split()).title()
+            row["Category"] = " ".join(row["Category"].split()).title()
+                    
+            if  row  in products :
+                duplicate_rows += 1
+                continue
+                    
+            
+            try:                                         # for detect invalid price
+                price = float(row["Price_USD"])
 
-with open("sample_messy.csv") as file:
-    reader = csv.DictReader(file)
+            except ValueError:
+                invalid_price += 1
+                continue 
+            
+            min_price, max_price = SAFE_RANGES["Price_USD"]
+            if price < min_price or price > max_price:
+                flagged_rows.append(f"Item {row['Item_ID']}: Price {price} is out of range")
+            
+            products.append(row)
+            valid_rows += 1  
+except FileNotFoundError:
+    print("Error: 'sample_messy.csv' not found.")
+    sys.exit(1)
+print("The number of Total Rows : ",total_rows)
+print("The number of Blank Rows : ",blank_rows)
+print("The number of Duplicate Rows : ",duplicate_rows)
+print("The number of Invalid Price : ",invalid_price)
+print("The number of Valid Rows : ",valid_rows)
     
-    for row in reader:
-        total_rows += 1
-        is_blank = True                            # for removing blank rows line 10-18
-        for value in row.values():
-            if value and value.strip() != "":
-                is_blank = False
-                break
-        
-        if is_blank:
-            blank_rows += 1
-            continue
-        
-        row["Product_Name"] = " ".join(row["Product_Name"].split()).title()
-        row["Category"] = " ".join(row["Category"].split()).title()
-                
-        if  row  in products :
-            duplicate_rows += 1
-            continue
-                
-        
-        try:                                         # for detect invalid price
-            price = float(row["Price_USD"])
+for flagged_value in flagged_rows:
+    print(flagged_value)
 
-        except ValueError:
-            invalid_price += 1
-            continue 
         
-        min_price, max_price = SAFE_RANGES["Price_USD"]
-        if price < min_price or price > max_price:
-            flagged_rows.append(f"Item {row['Item_ID']}: Price {price} is out of range")
-        
-        products.append(row)
-        valid_rows += 1    
-    print("The number of Total Rows : ",total_rows)
-    print("The number of Blank Rows : ",blank_rows)
-    print("The number of Duplicate Rows : ",duplicate_rows)
-    print("The number of Invalid Price : ",invalid_price)
-    print("The number of Valid Rows : ",valid_rows)
-    
-    for flagged_value in flagged_rows:
-        print(flagged_value)
-
 for product in products:
     a = product['Item_ID']
     b = product['Product_Name']
