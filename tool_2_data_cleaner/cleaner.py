@@ -27,8 +27,10 @@ try:
                 blank_rows += 1
                 continue
             
+            row["Item_ID"] = row["Item_ID"].strip()
             row["Product_Name"] = " ".join(row["Product_Name"].split()).title()
             row["Category"] = " ".join(row["Category"].split()).title()
+            row["Price_USD"] = row["Price_USD"].strip()
                     
             if  row  in products :
                 duplicate_rows += 1
@@ -49,7 +51,7 @@ try:
             products.append(row)
             valid_rows += 1  
 except FileNotFoundError:
-    print("Error: 'sample_messy.csv' not found.")
+    print(f"Error: '{filename}' not found.")
     sys.exit(1)
 print("The number of Total Rows : ",total_rows)
 print("The number of Blank Rows : ",blank_rows)
