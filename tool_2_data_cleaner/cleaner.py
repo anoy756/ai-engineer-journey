@@ -1,5 +1,6 @@
 import csv
 import sys
+import json
 
 products = []
 blank_rows = 0
@@ -7,9 +8,11 @@ duplicate_rows = 0
 invalid_price = 0
 total_rows = 0
 valid_rows = 0
-SAFE_RANGES = {
-    "Price_USD": (1.0, 1000.0),
-}
+
+with open("config.json" , "r") as file:
+    config = json.load(file)
+    safe_ranges = config["SAFE_RANGES"]
+    
 flagged_rows = []
 filename = sys.argv[1] if len(sys.argv) > 1 else "sample_messy.csv"      
 try:
@@ -44,7 +47,7 @@ try:
                 invalid_price += 1
                 continue 
             
-            min_price, max_price = SAFE_RANGES["Price_USD"]
+            min_price, max_price = safe_ranges["Price_USD"]
             if price < min_price or price > max_price:
                 flagged_rows.append(f"Item {row['Item_ID']}: Price {price} is out of range")
             
