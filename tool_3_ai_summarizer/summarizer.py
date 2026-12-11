@@ -37,6 +37,23 @@ try:
         ],
         response_format=ReportSummary,
     )
+    '''
+    open ai make this json and send it to OpenAI server 
+    {
+    "model": "gpt-4o-mini",
+    "messages": [
+    {
+      "role": "system",
+      "content": "Extract structured data from the report."
+    },
+    {
+      "role": "user",
+      "content": "Report:\n\"\"\"\nQ4 Operations & Sales Review — Meeting Notes...\n\"\"\""
+    }
+  ]
+}
+    '''
+    
 except Exception as e:  # noqa: BLE001
     print(f"API Error : {e}")
     sys.exit(1)
