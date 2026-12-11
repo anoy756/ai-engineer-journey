@@ -37,7 +37,7 @@ try:
         ],
         response_format=ReportSummary,
     )
-except Exception as e:
+except Exception as e:  # noqa: BLE001
     print(f"API Error : {e}")
     sys.exit(1)
 
