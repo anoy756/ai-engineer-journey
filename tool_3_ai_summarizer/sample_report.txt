@@ -1,0 +1,13 @@
+Q4 Operations & Sales Review — Meeting Notes
+Date: December 10, 2026
+Prepared by: Operations Team
+
+Overall performance in Q4 exceeded initial projections, with total revenue reaching $142,500—an 18.4% increase compared to Q3 ($120,350). Online orders accounted for 68% of total sales (1,940 orders), while walk-in retail made up the remaining 32%. However, net profit margins dipped from 24% to 19.5% due to a $6,800 spike in express shipping costs and higher supplier pricing on packaging materials.
+
+Customer support handled 612 tickets during the quarter, up 22% from last quarter, with average first-response time slowing from 3.5 hours to 7.2 hours. Nearly 45% of all tickets were repetitive questions about delivery timelines and return policies. Meanwhile, warehouse inventory checks flagged 34 damaged units and a 4-day stockout on our top-selling wireless charger, costing an estimated $4,200 in lost sales.
+
+Agreed Next Steps:
+1. Renegotiate shipping rates with two regional courier partners by December 20 to cut express delivery costs by at least 15%.
+2. Set automated low-stock alerts in the inventory tracker at 50 units to prevent another stockout on top-selling items.
+3. Deploy an automated FAQ assistant for delivery and return questions to bring support response times back under 4 hours.
+4. Audit the packaging supplier contract before January 15 and collect quotes from at least two backup vendors.
